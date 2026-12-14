@@ -1,0 +1,6 @@
+{
+  "name": "π Pi — AI Teacher",
+  "description": "Class 6 to 10 NCERT Maths and Science AI Teacher in Hinglish with 3D Geometry Lab, Scientific Calculator, Mock Tests, and Certificates.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

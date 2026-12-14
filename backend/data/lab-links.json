@@ -1,0 +1,20 @@
+{
+  "c6-m-02": ["basic-lines-angles", "angle-types"],
+  "c6-m-04": ["quad-square", "quad-rectangle"],
+  "c6-m-05": ["symmetry-line", "symmetry-rotational"],
+  "c7-m-03": ["angle-types", "transversal-parallel", "angle-pairs", "tri-properties", "tri-pythagoras"],
+  "c7-m-04": ["tri-area", "circle-basic", "solid-cube", "solid-cuboid"],
+  "c8-m-02": ["quad-square", "quad-rectangle", "quad-parallelogram", "quad-rhombus", "quad-trapezium", "polygon-regular", "platonic-solids"],
+  "c8-m-04": ["solid-cube", "solid-cuboid", "solid-cylinder", "solid-prism-triangular", "views-blocks", "coord-plane"],
+  "c9-m-03": ["coord-plane"],
+  "c9-m-04": ["coord-line"],
+  "c9-m-05": ["transversal-parallel", "tri-congruence", "tri-isosceles", "tri-midpoint"],
+  "c9-m-09": ["tri-heron", "circle-basic", "circle-theorems", "circle-cyclic", "solid-cone", "solid-sphere", "solid-hemisphere"],
+  "c10-m-06": ["tri-similarity", "tri-bpt", "tri-pythagoras"],
+  "c10-m-07": ["coord-plane", "coord-distance", "coord-section"],
+  "c10-m-08": ["trig-right-triangle", "trig-unit-circle"],
+  "c10-m-09": ["trig-heights-distances"],
+  "c10-m-10": ["circle-tangent"],
+  "c10-m-11": ["circle-sector-segment", "circle-annulus"],
+  "c10-m-12": ["solid-combination", "solid-capsule", "solid-conversion", "solid-frustum", "solid-cylinder", "solid-cone", "solid-hemisphere"]
+}

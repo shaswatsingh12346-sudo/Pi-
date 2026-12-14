@@ -1,0 +1,632 @@
+[
+  {
+    "id": "c6-m-01",
+    "class": 6,
+    "subject": "Maths",
+    "number": 1,
+    "title": "Knowing Our Numbers & Patterns",
+    "emoji": "🔢",
+    "gradient": ["#4f46e5", "#7c3aed"],
+    "topics": ["Place Value", "Number Patterns", "Estimation", "Large Numbers"]
+  },
+  {
+    "id": "c6-m-02",
+    "class": 6,
+    "subject": "Maths",
+    "number": 2,
+    "title": "Lines and Angles",
+    "emoji": "📏",
+    "gradient": ["#2563eb", "#4f46e5"],
+    "topics": ["Point Line Ray Segment", "Angle Types", "Right & Straight Angles", "Polygons Intro"]
+  },
+  {
+    "id": "c6-m-03",
+    "class": 6,
+    "subject": "Maths",
+    "number": 3,
+    "title": "Playing with Numbers & Prime Time",
+    "emoji": "🎲",
+    "gradient": ["#7c3aed", "#a855f7"],
+    "topics": ["Factors and Multiples", "Prime Numbers", "HCF and LCM", "Divisibility Rules"]
+  },
+  {
+    "id": "c6-m-04",
+    "class": 6,
+    "subject": "Maths",
+    "number": 4,
+    "title": "Fractions and Perimeter-Area",
+    "emoji": "🍕",
+    "gradient": ["#0284c7", "#3b82f6"],
+    "topics": ["Equivalent Fractions", "Fraction Operations", "Perimeter of Shapes", "Area of Rectangles & Squares"]
+  },
+  {
+    "id": "c6-m-05",
+    "class": 6,
+    "subject": "Maths",
+    "number": 5,
+    "title": "Symmetry and Integers",
+    "emoji": "🦋",
+    "gradient": ["#0d9488", "#0284c7"],
+    "topics": ["Line Symmetry", "Rotational Symmetry", "Number Line", "Adding & Subtracting Integers"]
+  },
+  {
+    "id": "c6-s-01",
+    "class": 6,
+    "subject": "Science",
+    "number": 1,
+    "title": "The Wonderful World of Science & Diversity",
+    "emoji": "🌱",
+    "gradient": ["#059669", "#10b981"],
+    "topics": ["Scientific Curiosity", "Plant & Animal Diversity", "Habitats & Adaptations", "Food & Nutrients"]
+  },
+  {
+    "id": "c6-s-02",
+    "class": 6,
+    "subject": "Science",
+    "number": 2,
+    "title": "Mindful Eating & Exploring Magnets",
+    "emoji": "🧲",
+    "gradient": ["#16a34a", "#0d9488"],
+    "topics": ["Balanced Diet", "Deficiency Diseases", "Magnetic & Non-Magnetic", "Poles & Compass"]
+  },
+  {
+    "id": "c6-s-03",
+    "class": 6,
+    "subject": "Science",
+    "number": 3,
+    "title": "Measurement of Length and Motion",
+    "emoji": "📐",
+    "gradient": ["#0891b2", "#2563eb"],
+    "topics": ["SI Units", "Accurate Measurement", "Types of Motion", "Materials Around Us"]
+  },
+  {
+    "id": "c6-s-04",
+    "class": 6,
+    "subject": "Science",
+    "number": 4,
+    "title": "Temperature, Water & Beyond Earth",
+    "emoji": "🌌",
+    "gradient": ["#4338ca", "#6366f1"],
+    "topics": ["Thermometers", "States of Water & Water Cycle", "Separation of Substances", "Stars & Solar System"]
+  },
+  {
+    "id": "c7-m-01",
+    "class": 7,
+    "subject": "Maths",
+    "number": 1,
+    "title": "Integers, Fractions and Decimals",
+    "emoji": "🧮",
+    "gradient": ["#4f46e5", "#6366f1"],
+    "topics": ["Properties of Integers", "Multiplication & Division", "Decimal Operations", "Rational Numbers"]
+  },
+  {
+    "id": "c7-m-02",
+    "class": 7,
+    "subject": "Maths",
+    "number": 2,
+    "title": "Simple Equations & Algebraic Expressions",
+    "emoji": "⚖️",
+    "gradient": ["#6d28d9", "#7c3aed"],
+    "topics": ["Balancing Equations", "Solving Linear Equations", "Like & Unlike Terms", "Exponents & Powers"]
+  },
+  {
+    "id": "c7-m-03",
+    "class": 7,
+    "subject": "Maths",
+    "number": 3,
+    "title": "Lines, Angles & Triangle Properties",
+    "emoji": "🔺",
+    "gradient": ["#2563eb", "#0ea5e9"],
+    "topics": ["Complementary & Supplementary", "Transversal Angles", "Angle Sum & Exterior Angle", "Pythagoras Property"]
+  },
+  {
+    "id": "c7-m-04",
+    "class": 7,
+    "subject": "Maths",
+    "number": 4,
+    "title": "Comparing Quantities & Perimeter-Area",
+    "emoji": "💹",
+    "gradient": ["#0284c7", "#06b6d4"],
+    "topics": ["Percentages", "Profit Loss Simple Interest", "Area of Triangle & Circle", "Visualising Solid Shapes"]
+  },
+  {
+    "id": "c7-s-01",
+    "class": 7,
+    "subject": "Science",
+    "number": 1,
+    "title": "Nutrition in Plants and Animals",
+    "emoji": "🍃",
+    "gradient": ["#059669", "#16a34a"],
+    "topics": ["Photosynthesis", "Autotrophs & Heterotrophs", "Human Digestion", "Respiration in Organisms"]
+  },
+  {
+    "id": "c7-s-02",
+    "class": 7,
+    "subject": "Science",
+    "number": 2,
+    "title": "Heat, Acids, Bases and Salts",
+    "emoji": "🧪",
+    "gradient": ["#10b981", "#0d9488"],
+    "topics": ["Conduction Convection Radiation", "Natural Indicators", "Neutralisation", "Physical & Chemical Changes"]
+  },
+  {
+    "id": "c7-s-03",
+    "class": 7,
+    "subject": "Science",
+    "number": 3,
+    "title": "Motion, Time and Electric Current",
+    "emoji": "⚡",
+    "gradient": ["#0891b2", "#3b82f6"],
+    "topics": ["Speed & Distance-Time Graph", "Oscillation & Pendulum", "Circuit Symbols", "Heating & Magnetic Effects"]
+  },
+  {
+    "id": "c7-s-04",
+    "class": 7,
+    "subject": "Science",
+    "number": 4,
+    "title": "Light, Transportation & Forests",
+    "emoji": "🔦",
+    "gradient": ["#4f46e5", "#8b5cf6"],
+    "topics": ["Reflection & Plane Mirror", "Spherical Mirrors & Lenses", "Heart & Blood Vessels", "Forest Ecosystem & Wastewater"]
+  },
+  {
+    "id": "c8-m-01",
+    "class": 8,
+    "subject": "Maths",
+    "number": 1,
+    "title": "Rational Numbers & Linear Equations",
+    "emoji": "🔢",
+    "gradient": ["#4f46e5", "#7c3aed"],
+    "topics": ["Rational Properties", "Linear Equations in One Variable", "Word Problems", "Squares and Cubes"]
+  },
+  {
+    "id": "c8-m-02",
+    "class": 8,
+    "subject": "Maths",
+    "number": 2,
+    "title": "Understanding Quadrilaterals & Polygons",
+    "emoji": "🔶",
+    "gradient": ["#2563eb", "#4f46e5"],
+    "topics": ["Convex & Regular Polygons", "Angle Sum of Polygons", "Parallelogram Rhombus Square", "Euler Formula V-E+F=2"]
+  },
+  {
+    "id": "c8-m-03",
+    "class": 8,
+    "subject": "Maths",
+    "number": 3,
+    "title": "Algebraic Identities & Factorisation",
+    "emoji": "✖️",
+    "gradient": ["#7c3aed", "#9333ea"],
+    "topics": ["Standard Identities", "Multiplying Polynomials", "Factorisation by Grouping", "Direct & Inverse Proportions"]
+  },
+  {
+    "id": "c8-m-04",
+    "class": 8,
+    "subject": "Maths",
+    "number": 4,
+    "title": "Mensuration & Introduction to Graphs",
+    "emoji": "📦",
+    "gradient": ["#0284c7", "#2563eb"],
+    "topics": ["Area of Trapezium & Rhombus", "Cube Cuboid Cylinder Volume", "Cartesian Graphs", "Exponents & Powers"]
+  },
+  {
+    "id": "c8-s-01",
+    "class": 8,
+    "subject": "Science",
+    "number": 1,
+    "title": "Crop Production & Microorganisms",
+    "emoji": "🌾",
+    "gradient": ["#059669", "#10b981"],
+    "topics": ["Kharif & Rabi Crops", "Nitrogen Cycle", "Friendly & Harmful Microbes", "Food Preservation"]
+  },
+  {
+    "id": "c8-s-02",
+    "class": 8,
+    "subject": "Science",
+    "number": 2,
+    "title": "Coal, Petroleum & Combustion",
+    "emoji": "🔥",
+    "gradient": ["#16a34a", "#0d9488"],
+    "topics": ["Fossil Fuels & Refining", "Ignition Temperature", "Zones of Candle Flame", "Cell & Reproduction"]
+  },
+  {
+    "id": "c8-s-03",
+    "class": 8,
+    "subject": "Science",
+    "number": 3,
+    "title": "Force, Pressure, Friction and Sound",
+    "emoji": "🔊",
+    "gradient": ["#0891b2", "#2563eb"],
+    "topics": ["Contact & Non-Contact Forces", "Fluid & Atmospheric Pressure", "Static Sliding Rolling Friction", "Amplitude Frequency Pitch"]
+  },
+  {
+    "id": "c8-s-04",
+    "class": 8,
+    "subject": "Science",
+    "number": 4,
+    "title": "Chemical Effects of Current & Light",
+    "emoji": "💡",
+    "gradient": ["#4f46e5", "#7c3aed"],
+    "topics": ["Electroplating", "Laws of Reflection", "Human Eye Structure", "Earthquakes & Lightning"]
+  },
+  {
+    "id": "c9-m-01",
+    "class": 9,
+    "subject": "Maths",
+    "number": 1,
+    "title": "Number Systems",
+    "emoji": "♾️",
+    "gradient": ["#4f46e5", "#7c3aed"],
+    "topics": ["Irrational Numbers", "Real Numbers on Number Line", "Rationalising Denominator", "Laws of Exponents"]
+  },
+  {
+    "id": "c9-m-02",
+    "class": 9,
+    "subject": "Maths",
+    "number": 2,
+    "title": "Polynomials",
+    "emoji": "📐",
+    "gradient": ["#6366f1", "#8b5cf6"],
+    "topics": ["Zeroes of Polynomial", "Factor Theorem", "Algebraic Identities", "Factorising Quadratics & Cubics"]
+  },
+  {
+    "id": "c9-m-03",
+    "class": 9,
+    "subject": "Maths",
+    "number": 3,
+    "title": "Coordinate Geometry & Euclid",
+    "emoji": "📍",
+    "gradient": ["#2563eb", "#4f46e5"],
+    "topics": ["Cartesian Plane", "Four Quadrants", "Euclid Postulates", "Plotting Coordinates"]
+  },
+  {
+    "id": "c9-m-04",
+    "class": 9,
+    "subject": "Maths",
+    "number": 4,
+    "title": "Linear Equations in Two Variables",
+    "emoji": "📈",
+    "gradient": ["#0284c7", "#3b82f6"],
+    "topics": ["Standard Form ax+by+c=0", "Infinite Solutions", "Graphing Lines", "Lines Parallel to Axes"]
+  },
+  {
+    "id": "c9-m-05",
+    "class": 9,
+    "subject": "Maths",
+    "number": 5,
+    "title": "Lines, Angles & Triangles",
+    "emoji": "🔺",
+    "gradient": ["#7c3aed", "#a855f7"],
+    "topics": ["Parallel Lines & Transversal", "SAS ASA SSS RHS Congruence", "Isosceles Triangle Theorem", "Mid-point Theorem"]
+  },
+  {
+    "id": "c9-m-09",
+    "class": 9,
+    "subject": "Maths",
+    "number": 9,
+    "title": "Circles, Heron's Formula & Volumes",
+    "emoji": "⭕",
+    "gradient": ["#3b82f6", "#6366f1"],
+    "topics": ["Equal Chords & Angles", "Angle at Centre = 2x Circumference", "Cyclic Quadrilaterals", "Heron's Formula & Cone/Sphere Volume"]
+  },
+  {
+    "id": "c9-s-01",
+    "class": 9,
+    "subject": "Science",
+    "number": 1,
+    "title": "Matter in Our Surroundings",
+    "emoji": "💨",
+    "gradient": ["#059669", "#10b981"],
+    "topics": ["States of Matter", "Latent Heat & Change of State", "Evaporation & Cooling", "Sublimation"]
+  },
+  {
+    "id": "c9-s-02",
+    "class": 9,
+    "subject": "Science",
+    "number": 2,
+    "title": "Is Matter Around Us Pure?",
+    "emoji": "⚗️",
+    "gradient": ["#10b981", "#0d9488"],
+    "topics": ["Solutions Colloids Suspensions", "Concentration of Solution", "Compounds vs Mixtures", "Physical & Chemical Changes"]
+  },
+  {
+    "id": "c9-s-03",
+    "class": 9,
+    "subject": "Science",
+    "number": 3,
+    "title": "Atoms, Molecules & Atomic Structure",
+    "emoji": "⚛️",
+    "gradient": ["#0891b2", "#0284c7"],
+    "topics": ["Laws of Chemical Combination", "Dalton & Bohr Models", "Molecular Mass and Mole", "Valency & Isotopes"]
+  },
+  {
+    "id": "c9-s-05",
+    "class": 9,
+    "subject": "Science",
+    "number": 5,
+    "title": "The Fundamental Unit of Life & Tissues",
+    "emoji": "🧬",
+    "gradient": ["#16a34a", "#059669"],
+    "topics": ["Prokaryotic vs Eukaryotic Cells", "Cell Organelles", "Mitosis & Meiosis", "Plant & Animal Tissues"]
+  },
+  {
+    "id": "c9-s-08",
+    "class": 9,
+    "subject": "Science",
+    "number": 8,
+    "title": "Motion, Force, Gravitation & Work-Energy",
+    "emoji": "🚀",
+    "gradient": ["#4f46e5", "#6366f1"],
+    "topics": ["Equations of Motion", "F = ma and Momentum", "Universal Law of Gravitation", "Kinetic & Potential Energy + Sound"]
+  },
+  {
+    "id": "c10-m-01",
+    "class": 10,
+    "subject": "Maths",
+    "number": 1,
+    "title": "Real Numbers",
+    "emoji": "🔢",
+    "gradient": ["#4f46e5", "#7c3aed"],
+    "topics": ["Fundamental Theorem of Arithmetic", "HCF & LCM Prime Factorisation", "Proof of Irrationality", "Euclid Division Lemma"]
+  },
+  {
+    "id": "c10-m-02",
+    "class": 10,
+    "subject": "Maths",
+    "number": 2,
+    "title": "Polynomials",
+    "emoji": "📉",
+    "gradient": ["#6366f1", "#8b5cf6"],
+    "topics": ["Geometrical Meaning of Zeroes", "Sum & Product of Zeroes", "Quadratic Polynomial Formation", "Cubic Polynomials"]
+  },
+  {
+    "id": "c10-m-03",
+    "class": 10,
+    "subject": "Maths",
+    "number": 3,
+    "title": "Pair of Linear Equations in Two Variables",
+    "emoji": "📊",
+    "gradient": ["#2563eb", "#4f46e5"],
+    "topics": ["Graphical Consistency Check", "Substitution Method", "Elimination Method", "Word Problems"]
+  },
+  {
+    "id": "c10-m-04",
+    "class": 10,
+    "subject": "Maths",
+    "number": 4,
+    "title": "Quadratic Equations",
+    "emoji": "✖️",
+    "gradient": ["#7c3aed", "#a855f7"],
+    "topics": ["Factorisation Method", "Quadratic Formula", "Nature of Roots (Discriminant)", "Real-World Quadratic Problems"]
+  },
+  {
+    "id": "c10-m-05",
+    "class": 10,
+    "subject": "Maths",
+    "number": 5,
+    "title": "Arithmetic Progressions",
+    "emoji": "🪜",
+    "gradient": ["#0284c7", "#3b82f6"],
+    "topics": ["Common Difference d", "nth Term an = a + (n-1)d", "Sum of First n Terms Sn", "AP Word Applications"]
+  },
+  {
+    "id": "c10-m-06",
+    "class": 10,
+    "subject": "Maths",
+    "number": 6,
+    "title": "Triangles",
+    "emoji": "🔺",
+    "gradient": ["#4338ca", "#6366f1"],
+    "topics": ["Basic Proportionality Theorem (Thales)", "AAA SAS SSS Similarity", "Similar Triangle Perimeters", "Converse of BPT"]
+  },
+  {
+    "id": "c10-m-07",
+    "class": 10,
+    "subject": "Maths",
+    "number": 7,
+    "title": "Coordinate Geometry",
+    "emoji": "📍",
+    "gradient": ["#0ea5e9", "#2563eb"],
+    "topics": ["Distance Formula", "Section Formula (m:n)", "Midpoint Formula", "Collinearity & Equidistant Points"]
+  },
+  {
+    "id": "c10-m-08",
+    "class": 10,
+    "subject": "Maths",
+    "number": 8,
+    "title": "Introduction to Trigonometry",
+    "emoji": "📐",
+    "gradient": ["#6d28d9", "#7c3aed"],
+    "topics": ["SOH CAH TOA Ratios", "Standard Angles 0-90°", "Trigonometric Identities", "Proving Identities"]
+  },
+  {
+    "id": "c10-m-09",
+    "class": 10,
+    "subject": "Maths",
+    "number": 9,
+    "title": "Some Applications of Trigonometry",
+    "emoji": "🗼",
+    "gradient": ["#5b21b6", "#8b5cf6"],
+    "topics": ["Line of Sight", "Angle of Elevation", "Angle of Depression", "Two-Triangle Heights & Distances"]
+  },
+  {
+    "id": "c10-m-10",
+    "class": 10,
+    "subject": "Maths",
+    "number": 10,
+    "title": "Circles",
+    "emoji": "⭕",
+    "gradient": ["#1d4ed8", "#3b82f6"],
+    "topics": ["Tangent Perpendicular to Radius", "Equal Tangents from External Point", "Secant vs Tangent", "Angle Proofs on Circles"]
+  },
+  {
+    "id": "c10-m-11",
+    "class": 10,
+    "subject": "Maths",
+    "number": 11,
+    "title": "Areas Related to Circles",
+    "emoji": "🍕",
+    "gradient": ["#0369a1", "#0ea5e9"],
+    "topics": ["Length of Arc", "Area of Sector", "Area of Minor & Major Segment", "Clock & Annulus Problems"]
+  },
+  {
+    "id": "c10-m-12",
+    "class": 10,
+    "subject": "Maths",
+    "number": 12,
+    "title": "Surface Areas and Volumes",
+    "emoji": "🧊",
+    "gradient": ["#4f46e5", "#aa88ff"],
+    "topics": ["Combination of Solids", "Cone Cylinder Hemisphere Capsule", "Volume Conversion & Melting", "Frustum Concepts"]
+  },
+  {
+    "id": "c10-m-13",
+    "class": 10,
+    "subject": "Maths",
+    "number": 13,
+    "title": "Statistics",
+    "emoji": "📊",
+    "gradient": ["#0891b2", "#2563eb"],
+    "topics": ["Mean of Grouped Data", "Mode of Grouped Data", "Median & Cumulative Frequency", "Empirical Relation 3Med = Mode + 2Mean"]
+  },
+  {
+    "id": "c10-m-14",
+    "class": 10,
+    "subject": "Maths",
+    "number": 14,
+    "title": "Probability",
+    "emoji": "🎲",
+    "gradient": ["#7c3aed", "#ec4899"],
+    "topics": ["Theoretical Probability", "Coins Dice & Deck of Cards", "Complementary Events P(E)+P(not E)=1", "Impossible & Sure Events"]
+  },
+  {
+    "id": "c10-s-01",
+    "class": 10,
+    "subject": "Science",
+    "number": 1,
+    "title": "Chemical Reactions and Equations",
+    "emoji": "⚗️",
+    "gradient": ["#059669", "#10b981"],
+    "topics": ["Balancing Equations", "Combination & Decomposition", "Displacement & Double Displacement", "Redox Corrosion Rancidity"]
+  },
+  {
+    "id": "c10-s-02",
+    "class": 10,
+    "subject": "Science",
+    "number": 2,
+    "title": "Acids, Bases and Salts",
+    "emoji": "🧪",
+    "gradient": ["#10b981", "#0d9488"],
+    "topics": ["pH Scale & Indicators", "Reaction with Metals & Carbonates", "Chlor-Alkali Process", "Baking Washing Plaster of Paris"]
+  },
+  {
+    "id": "c10-s-03",
+    "class": 10,
+    "subject": "Science",
+    "number": 3,
+    "title": "Metals and Non-metals",
+    "emoji": "⚙️",
+    "gradient": ["#0d9488", "#0891b2"],
+    "topics": ["Reactivity Series", "Ionic Bonding", "Metallurgy & Roasting/Calcination", "Alloys & Corrosion Prevention"]
+  },
+  {
+    "id": "c10-s-04",
+    "class": 10,
+    "subject": "Science",
+    "number": 4,
+    "title": "Carbon and its Compounds",
+    "emoji": "💎",
+    "gradient": ["#047857", "#16a34a"],
+    "topics": ["Covalent Bonding & Catenation", "Allotropes of Carbon", "Homologous Series and IUPAC", "Ethanol and Ethanoic Acid"]
+  },
+  {
+    "id": "c10-s-05",
+    "class": 10,
+    "subject": "Science",
+    "number": 5,
+    "title": "Life Processes",
+    "emoji": "🫀",
+    "gradient": ["#16a34a", "#22c55e"],
+    "topics": ["Autotrophic & Heterotrophic Nutrition", "Aerobic & Anaerobic Respiration", "Human Heart & Double Circulation", "Nephron & Excretion"]
+  },
+  {
+    "id": "c10-s-06",
+    "class": 10,
+    "subject": "Science",
+    "number": 6,
+    "title": "Control and Coordination",
+    "emoji": "🧠",
+    "gradient": ["#059669", "#14b8a6"],
+    "topics": ["Neuron & Reflex Arc", "Human Brain Parts", "Plant Tropisms & Hormones", "Endocrine Glands & Feedback"]
+  },
+  {
+    "id": "c10-s-07",
+    "class": 10,
+    "subject": "Science",
+    "number": 7,
+    "title": "How do Organisms Reproduce?",
+    "emoji": "🌸",
+    "gradient": ["#10b981", "#06b6d4"],
+    "topics": ["Asexual Fission Budding Fragmentation", "Vegetative Propagation", "Sexual Reproduction in Flowering Plants", "Human Reproductive System"]
+  },
+  {
+    "id": "c10-s-08",
+    "class": 10,
+    "subject": "Science",
+    "number": 8,
+    "title": "Heredity",
+    "emoji": "🧬",
+    "gradient": ["#0d9488", "#3b82f6"],
+    "topics": ["Mendel Monohybrid & Dihybrid Cross", "Dominant vs Recessive Traits", "Law of Independent Assortment", "Sex Determination in Humans"]
+  },
+  {
+    "id": "c10-s-09",
+    "class": 10,
+    "subject": "Science",
+    "number": 9,
+    "title": "Light – Reflection and Refraction",
+    "emoji": "🔦",
+    "gradient": ["#0284c7", "#4f46e5"],
+    "topics": ["Spherical Mirror Ray Diagrams", "Mirror Formula & Magnification", "Snell's Law", "Lens Formula & Power (Dioptre)"]
+  },
+  {
+    "id": "c10-s-10",
+    "class": 10,
+    "subject": "Science",
+    "number": 10,
+    "title": "The Human Eye and the Colourful World",
+    "emoji": "👁️",
+    "gradient": ["#2563eb", "#7c3aed"],
+    "topics": ["Power of Accommodation", "Myopia Hypermetropia Presbyopia", "Prism Dispersion & Rainbow", "Atmospheric Refraction & Scattering"]
+  },
+  {
+    "id": "c10-s-11",
+    "class": 10,
+    "subject": "Science",
+    "number": 11,
+    "title": "Electricity",
+    "emoji": "⚡",
+    "gradient": ["#0ea5e9", "#6366f1"],
+    "topics": ["Ohm's Law & Resistivity", "Series and Parallel Resistance", "Joule's Law of Heating", "Electric Power & Commercial Unit kWh"]
+  },
+  {
+    "id": "c10-s-12",
+    "class": 10,
+    "subject": "Science",
+    "number": 12,
+    "title": "Magnetic Effects of Electric Current",
+    "emoji": "🧲",
+    "gradient": ["#4f46e5", "#06b6d4"],
+    "topics": ["Right-Hand Thumb Rule", "Solenoid & Electromagnet", "Fleming's Left-Hand Rule", "Domestic Circuits & Fuse/Earthing"]
+  },
+  {
+    "id": "c10-s-13",
+    "class": 10,
+    "subject": "Science",
+    "number": 13,
+    "title": "Our Environment",
+    "emoji": "🌍",
+    "gradient": ["#15803d", "#10b981"],
+    "topics": ["Food Chains & 10% Energy Law", "Biological Magnification", "Ozone Layer Depletion", "Biodegradable Waste Management"]
+  }
+]

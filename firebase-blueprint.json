@@ -1,0 +1,328 @@
+{
+  "entities": {
+    "StudentProfile": {
+      "title": "StudentProfile",
+      "description": "Public-safe learning profile for a verified student in Class 6-10.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID matching the document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Student name in Roman letters.",
+          "minLength": 2,
+          "maxLength": 60,
+          "pattern": "^[A-Za-z0-9 .,'-]+$"
+        },
+        "studentClass": {
+          "type": "integer",
+          "description": "NCERT Class between 6 and 10."
+        },
+        "school": {
+          "type": "string",
+          "description": "School name in Roman letters.",
+          "minLength": 2,
+          "maxLength": 60,
+          "pattern": "^[A-Za-z0-9 .,'-]+$"
+        },
+        "preferredLanguage": {
+          "type": "string",
+          "description": "Preferred AI language code.",
+          "minLength": 2,
+          "maxLength": 20
+        },
+        "dailyGoalMinutes": {
+          "type": "integer",
+          "description": "Daily study goal in minutes (10-360)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": ["uid", "name", "studentClass", "school", "createdAt", "updatedAt"]
+    },
+    "StudentPrivateInfo": {
+      "title": "StudentPrivateInfo",
+      "description": "Isolated PII record containing student email address.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Owner UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Verified account email.",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "whatsappNumber": {
+          "type": "string",
+          "description": "Normalized WhatsApp mobile number (E.164 digits without +).",
+          "minLength": 10,
+          "maxLength": 15,
+          "pattern": "^[1-9][0-9]{9,14}$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": ["uid", "email", "updatedAt"]
+    },
+    "AttemptRecord": {
+      "title": "AttemptRecord",
+      "description": "Synced mock test attempt summary stored under the student's subcollection.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Owner UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "chapterId": {
+          "type": "string",
+          "description": "NCERT chapter identifier.",
+          "minLength": 3,
+          "maxLength": 40,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "subject": {
+          "type": "string",
+          "enum": ["Maths", "Science"],
+          "description": "Subject of the test."
+        },
+        "studentClass": {
+          "type": "integer",
+          "description": "NCERT Class between 6 and 10."
+        },
+        "score": {
+          "type": "number",
+          "description": "Marks scored."
+        },
+        "maxScore": {
+          "type": "number",
+          "description": "Maximum marks."
+        },
+        "percentage": {
+          "type": "number",
+          "description": "Percentage score 0-100."
+        },
+        "timeSpentSec": {
+          "type": "integer",
+          "description": "Seconds spent on the test."
+        },
+        "wrongTopics": {
+          "type": "array",
+          "description": "Bounded list of up to 15 weak topic names."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        }
+      },
+      "required": ["uid", "chapterId", "subject", "studentClass", "score", "maxScore", "percentage", "timeSpentSec", "wrongTopics", "createdAt"]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Compact practice log for Video, 3D Geometry Lab, or Scientific Calculator.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Owner UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["video", "lab", "calculator"],
+          "description": "Type of study activity."
+        },
+        "targetId": {
+          "type": "string",
+          "description": "Chapter, figure, or tool ID.",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "minutes": {
+          "type": "number",
+          "description": "Total active minutes."
+        },
+        "count": {
+          "type": "integer",
+          "description": "Number of practice items completed."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of latest update."
+        }
+      },
+      "required": ["uid", "kind", "targetId", "minutes", "count", "updatedAt"]
+    },
+    "NotebookPage": {
+      "title": "NotebookPage",
+      "description": "Hand-gesture & typed study page saved inside the student's π Crater Copy.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Owner UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "id": {
+          "type": "string",
+          "description": "Page identifier.",
+          "minLength": 3,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Page title.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "paperStyle": {
+          "type": "string",
+          "enum": ["ruled", "grid", "blank"],
+          "description": "Copy paper ruling style."
+        },
+        "inkDataUrl": {
+          "type": "string",
+          "description": "Compact PNG canvas ink overlay.",
+          "maxLength": 900000
+        },
+        "textNotes": {
+          "type": "string",
+          "description": "Optional text notes on the page.",
+          "maxLength": 10000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": ["uid", "id", "title", "paperStyle", "inkDataUrl", "textNotes", "createdAt", "updatedAt"]
+    },
+    "CertificateRecord": {
+      "title": "CertificateRecord",
+      "description": "Immutable Class 10 completion certificate record verifiable by exact ID.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Certificate ID (PI-YYYY-XXXXXX).",
+          "minLength": 6,
+          "maxLength": 32,
+          "pattern": "^[A-Z0-9_\\-]+$"
+        },
+        "uid": {
+          "type": "string",
+          "description": "Owner UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentName": {
+          "type": "string",
+          "description": "Student full name.",
+          "minLength": 2,
+          "maxLength": 60,
+          "pattern": "^[A-Za-z0-9 .,'-]+$"
+        },
+        "class10Completed": {
+          "type": "boolean",
+          "description": "Completion flag."
+        },
+        "issuedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server issuance timestamp."
+        }
+      },
+      "required": ["id", "uid", "studentName", "class10Completed", "issuedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "RBAC admin registry keyed by Firebase UID.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Admin UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "grantedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server grant timestamp."
+        }
+      },
+      "required": ["uid", "grantedAt"]
+    }
+  },
+  "firestore": {
+    "/students/{uid}": {
+      "schema": { "$ref": "#/entities/StudentProfile" },
+      "description": "Student learning profile isolated to owner and admins."
+    },
+    "/students/{uid}/private/{docId}": {
+      "schema": { "$ref": "#/entities/StudentPrivateInfo" },
+      "description": "Split PII subcollection storing student email strictly for owner and admins."
+    },
+    "/students/{uid}/attempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/AttemptRecord" },
+      "description": "Mock test attempts synced per student."
+    },
+    "/students/{uid}/activity/{activityId}": {
+      "schema": { "$ref": "#/entities/ActivityLog" },
+      "description": "Video, Geometry Lab, and Calculator activity per student."
+    },
+    "/students/{uid}/notebooks/{noteId}": {
+      "schema": { "$ref": "#/entities/NotebookPage" },
+      "description": "Hand-gesture π Crater Copy notebook pages synced per student."
+    },
+    "/certificates/{certId}": {
+      "schema": { "$ref": "#/entities/CertificateRecord" },
+      "description": "Publicly verifiable Class 10 certificates by exact ID; list restricted to owner and admins."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Admin user directory managed strictly by existing admins."
+    }
+  }
+}

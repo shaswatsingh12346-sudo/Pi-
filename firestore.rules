@@ -1,0 +1,319 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ---------- Global Primitives ----------
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(uid) {
+      return isVerifiedUser() && request.auth.uid == uid;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
+        request.auth.token.email == 'shaswatsingh20126@gmail.com'
+      );
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidRomanText(val) {
+      return val is string && val.size() >= 2 && val.size() <= 60 && val.matches('^[A-Za-z0-9 .,\'-]+$');
+    }
+
+    // ---------- Validation Blueprints ----------
+    function isValidStudentProfile(data, uid) {
+      return data.keys().hasAll(['uid', 'name', 'studentClass', 'school', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'name', 'studentClass', 'school', 'preferredLanguage', 'dailyGoalMinutes', 'createdAt', 'updatedAt'])
+        && isValidId(data.uid)
+        && data.uid == uid
+        && isValidRomanText(data.name)
+        && data.studentClass is int
+        && data.studentClass >= 6
+        && data.studentClass <= 10
+        && isValidRomanText(data.school)
+        && (!('preferredLanguage' in data) || (data.preferredLanguage is string && data.preferredLanguage.size() >= 2 && data.preferredLanguage.size() <= 20))
+        && (!('dailyGoalMinutes' in data) || (data.dailyGoalMinutes is int && data.dailyGoalMinutes >= 10 && data.dailyGoalMinutes <= 360))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidPrivateInfo(data, uid) {
+      return data.keys().hasAll(['uid', 'email', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'email', 'whatsappNumber', 'updatedAt'])
+        && isValidId(data.uid)
+        && data.uid == uid
+        && data.email is string
+        && data.email.size() >= 3
+        && data.email.size() <= 120
+        && (!('whatsappNumber' in data) || (data.whatsappNumber is string && data.whatsappNumber.size() >= 10 && data.whatsappNumber.size() <= 15 && data.whatsappNumber.matches('^[1-9][0-9]{9,14}$')))
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAttempt(data, uid) {
+      return data.keys().hasAll([
+          'uid', 'chapterId', 'subject', 'studentClass',
+          'score', 'maxScore', 'percentage', 'timeSpentSec',
+          'wrongTopics', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'chapterId', 'subject', 'studentClass',
+          'score', 'maxScore', 'percentage', 'timeSpentSec',
+          'wrongTopics', 'createdAt'
+        ])
+        && isValidId(data.uid)
+        && data.uid == uid
+        && data.chapterId is string
+        && data.chapterId.size() >= 3
+        && data.chapterId.size() <= 40
+        && data.chapterId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.subject in ['Maths', 'Science']
+        && data.studentClass is int
+        && data.studentClass >= 6
+        && data.studentClass <= 10
+        && (data.score is int || data.score is float)
+        && data.score >= 0
+        && data.score <= 100
+        && (data.maxScore is int || data.maxScore is float)
+        && data.maxScore >= 1
+        && data.maxScore <= 100
+        && (data.percentage is int || data.percentage is float)
+        && data.percentage >= 0
+        && data.percentage <= 100
+        && data.timeSpentSec is int
+        && data.timeSpentSec >= 0
+        && data.timeSpentSec <= 7200
+        && data.wrongTopics is list
+        && data.wrongTopics.size() <= 15
+        && (data.wrongTopics.size() == 0 || (data.wrongTopics[0] is string && data.wrongTopics[0].size() <= 80))
+        && data.createdAt is timestamp;
+    }
+
+    function isValidActivity(data, uid) {
+      return data.keys().hasAll(['uid', 'kind', 'targetId', 'minutes', 'count', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'kind', 'targetId', 'minutes', 'count', 'updatedAt'])
+        && isValidId(data.uid)
+        && data.uid == uid
+        && data.kind in ['video', 'lab', 'calculator']
+        && data.targetId is string
+        && data.targetId.size() >= 1
+        && data.targetId.size() <= 80
+        && data.targetId.matches('^[a-zA-Z0-9_\\-]+$')
+        && (data.minutes is int || data.minutes is float)
+        && data.minutes >= 0
+        && data.minutes <= 6000
+        && data.count is int
+        && data.count >= 0
+        && data.count <= 100000
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidNotebookPage(data, uid, noteId) {
+      return data.keys().hasAll(['uid', 'id', 'title', 'paperStyle', 'inkDataUrl', 'textNotes', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'id', 'title', 'paperStyle', 'inkDataUrl', 'textNotes', 'createdAt', 'updatedAt'])
+        && isValidId(data.uid)
+        && data.uid == uid
+        && isValidId(data.id)
+        && data.id == noteId
+        && data.title is string
+        && data.title.size() >= 1
+        && data.title.size() <= 80
+        && data.paperStyle in ['ruled', 'grid', 'blank']
+        && data.inkDataUrl is string
+        && data.inkDataUrl.size() <= 900000
+        && data.textNotes is string
+        && data.textNotes.size() <= 10000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCertificate(data, certId) {
+      return data.keys().hasAll(['id', 'uid', 'studentName', 'class10Completed', 'issuedAt'])
+        && data.keys().hasOnly(['id', 'uid', 'studentName', 'class10Completed', 'issuedAt'])
+        && data.id is string
+        && data.id.size() >= 6
+        && data.id.size() <= 32
+        && data.id.matches('^[A-Z0-9_\\-]+$')
+        && data.id == certId
+        && isValidId(data.uid)
+        && isValidRomanText(data.studentName)
+        && data.class10Completed is bool
+        && data.class10Completed == true
+        && data.issuedAt is timestamp;
+    }
+
+    function isValidAdmin(data, uid) {
+      return data.keys().hasAll(['uid', 'grantedAt'])
+        && data.keys().hasOnly(['uid', 'grantedAt'])
+        && isValidId(data.uid)
+        && data.uid == uid
+        && data.grantedAt is timestamp;
+    }
+
+    // ---------- Connection Probe Doc (Zero PII) ----------
+    match /test/connection {
+      allow get: if true;
+      allow list, write: if false;
+    }
+
+    // ---------- Students ----------
+    match /students/{uid} {
+      allow get: if isValidId(uid) && (isOwner(uid) || isAdmin());
+      allow list: if isVerifiedUser() && (isAdmin() || existing().uid == request.auth.uid);
+
+      allow create: if isValidId(uid)
+        && isOwner(uid)
+        && isValidStudentProfile(incoming(), uid)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isValidId(uid)
+        && isValidStudentProfile(incoming(), uid)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (isOwner(uid) && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'studentClass', 'school', 'preferredLanguage', 'dailyGoalMinutes', 'updatedAt']))
+        );
+
+      allow delete: if isValidId(uid) && (isOwner(uid) || isAdmin());
+
+      // Isolated PII subcollection
+      match /private/{docId} {
+        allow get: if isValidId(uid) && isValidId(docId) && docId == 'info' && (isOwner(uid) || isAdmin());
+        allow list: if false;
+
+        allow create: if isValidId(uid) && isValidId(docId) && docId == 'info'
+          && isOwner(uid)
+          && isValidPrivateInfo(incoming(), uid)
+          && incoming().updatedAt == request.time
+          && exists(/databases/$(database)/documents/students/$(uid));
+
+        allow update: if isValidId(uid) && isValidId(docId) && docId == 'info'
+          && isValidPrivateInfo(incoming(), uid)
+          && incoming().uid == existing().uid
+          && incoming().updatedAt == request.time
+          && (isAdmin() || (isOwner(uid) && incoming().diff(existing()).affectedKeys().hasOnly(['email', 'whatsappNumber', 'updatedAt'])));
+
+        allow delete: if isValidId(uid) && isValidId(docId) && (isOwner(uid) || isAdmin());
+      }
+
+      // Synced mock test attempts
+      match /attempts/{attemptId} {
+        allow get: if isValidId(uid) && isValidId(attemptId) && (isOwner(uid) || isAdmin());
+        allow list: if isValidId(uid) && isVerifiedUser() && (isAdmin() || (uid == request.auth.uid && existing().uid == request.auth.uid));
+
+        allow create: if isValidId(uid) && isValidId(attemptId)
+          && isOwner(uid)
+          && isValidAttempt(incoming(), uid)
+          && incoming().createdAt == request.time
+          && exists(/databases/$(database)/documents/students/$(uid));
+
+        allow update: if isValidId(uid) && isValidId(attemptId)
+          && isAdmin()
+          && isValidAttempt(incoming(), uid)
+          && incoming().uid == existing().uid
+          && incoming().createdAt == existing().createdAt;
+
+        allow delete: if isValidId(uid) && isValidId(attemptId) && (isOwner(uid) || isAdmin());
+      }
+
+      // Video / Lab / Calculator activity
+      match /activity/{activityId} {
+        allow get: if isValidId(uid) && isValidId(activityId) && (isOwner(uid) || isAdmin());
+        allow list: if isValidId(uid) && isVerifiedUser() && (isAdmin() || (uid == request.auth.uid && existing().uid == request.auth.uid));
+
+        allow create: if isValidId(uid) && isValidId(activityId)
+          && isOwner(uid)
+          && isValidActivity(incoming(), uid)
+          && incoming().updatedAt == request.time
+          && exists(/databases/$(database)/documents/students/$(uid));
+
+        allow update: if isValidId(uid) && isValidId(activityId)
+          && isValidActivity(incoming(), uid)
+          && incoming().uid == existing().uid
+          && incoming().updatedAt == request.time
+          && (
+            isAdmin() ||
+            (isOwner(uid) && incoming().diff(existing()).affectedKeys().hasOnly(['minutes', 'count', 'updatedAt']))
+          );
+
+        allow delete: if isValidId(uid) && isValidId(activityId) && (isOwner(uid) || isAdmin());
+      }
+
+      // Hand-Gesture Pi Crater Copy Notebook pages
+      match /notebooks/{noteId} {
+        allow get: if isValidId(uid) && isValidId(noteId) && (isOwner(uid) || isAdmin());
+        allow list: if isValidId(uid) && isVerifiedUser() && (isAdmin() || (uid == request.auth.uid && existing().uid == request.auth.uid));
+
+        allow create: if isValidId(uid) && isValidId(noteId)
+          && isOwner(uid)
+          && isValidNotebookPage(incoming(), uid, noteId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && exists(/databases/$(database)/documents/students/$(uid));
+
+        allow update: if isValidId(uid) && isValidId(noteId)
+          && isValidNotebookPage(incoming(), uid, noteId)
+          && incoming().uid == existing().uid
+          && incoming().id == existing().id
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && (
+            isAdmin() ||
+            (isOwner(uid) && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'paperStyle', 'inkDataUrl', 'textNotes', 'updatedAt']))
+          );
+
+        allow delete: if isValidId(uid) && isValidId(noteId) && (isOwner(uid) || isAdmin());
+      }
+    }
+
+    // ---------- Certificates ----------
+    match /certificates/{certId} {
+      // Exact ID lookup allowed for public verification (no PII stored here)
+      allow get: if isValidId(certId);
+      allow list: if isVerifiedUser() && (isAdmin() || existing().uid == request.auth.uid);
+
+      allow create: if isValidId(certId)
+        && isVerifiedUser()
+        && isValidCertificate(incoming(), certId)
+        && incoming().uid == request.auth.uid
+        && incoming().issuedAt == request.time
+        && exists(/databases/$(database)/documents/students/$(request.auth.uid));
+
+      // Terminal state locking: only admins can modify or revoke an issued certificate
+      allow update, delete: if isValidId(certId) && isAdmin();
+    }
+
+    // ---------- Admins ----------
+    match /admins/{uid} {
+      allow get: if isValidId(uid) && (isOwner(uid) || isAdmin());
+      allow list: if isAdmin();
+      allow create, update: if isValidId(uid) && isAdmin() && isValidAdmin(incoming(), uid) && incoming().grantedAt == request.time;
+      allow delete: if isValidId(uid) && isAdmin();
+    }
+  }
+}
